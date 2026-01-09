@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MORING LINA - Praktis, Sehat, dan Nikmat!</title>
+    <meta name="description" content="MORING LINA - Produk moringa berkualitas dari Mandalahayu, Tasikmalaya. Praktis, sehat, dan nikmat untuk keluarga Anda.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Swiper.js -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --moringa-green: #2d8659;
+            --moringa-green-light: #4ade80;
+            --moringa-green-dark: #166534;
+            --cream: #fef9f3;
+            --cream-light: #fffbf5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--moringa-green);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--moringa-green-dark);
+        }
+        
+        /* Navbar blur effect */
+        .navbar-blur {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Gradient backgrounds */
+        .gradient-hero {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #bbf7d0 100%);
+        }
+        
+        .gradient-section {
+            background: linear-gradient(180deg, #ffffff 0%, #fef9f3 100%);
+        }
+        
+        /* Product card hover */
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .product-image {
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+        
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            background: var(--moringa-green);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--moringa-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: var(--moringa-green-dark);
+            transform: translateY(-3px);
+        }
+        
+        /* WhatsApp floating button */
+        .wa-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        
+        .wa-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 20px rgba(37, 211, 102, 0.8);
+            }
+        }
+        
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal-overlay.show .modal-content {
+            transform: scale(1);
+        }
+        
+        /* Stepper */
+        .stepper {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .stepper-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 2px solid var(--moringa-green);
+            background: white;
+            color: var(--moringa-green);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        
+        .stepper-btn:hover {
+            background: var(--moringa-green);
+            color: white;
+        }
+        
+        .stepper-value {
+            min-width: 60px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        /* Active menu link */
+        .nav-link.active {
+            color: var(--moringa-green);
+            font-weight: 600;
+        }
+        
+        /* Pattern overlay */
+        .pattern-overlay {
+            background-image: 
+                radial-gradient(circle at 2px 2px, rgba(45, 134, 89, 0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-green-600 to-green-800 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-leaf text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-800">MORING LINA</span>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-green-600 transition-colors">Beranda</a>
+                    <a href="#tentang" class="nav-link text-gray-700 hover:text-green-600 transition-colors">Tentang</a>
+                    <a href="#produk" class="nav-link text-gray-700 hover:text-green-600 transition-colors">Produk</a>
+                    <a href="#testimoni" class="nav-link text-gray-700 hover:text-green-600 transition-colors">Testimoni</a>
+                    <a href="#faq" class="nav-link text-gray-700 hover:text-green-600 transition-colors">FAQ</a>
+                    <a href="#lokasi" class="nav-link text-gray-700 hover:text-green-600 transition-colors">Lokasi</a>
+                    <a href="#kontak" class="nav-link text-gray-700 hover:text-green-600 transition-colors">Kontak</a>
+                </div>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-4 flex flex-col gap-4">
+                <a href="#home" class="nav-link text-gray-700 hover:text-green-600 transition-colors">Beranda</a>
+                <a href="#tentang" class="nav-link text-gray-700 hover:text-green-600 transition-colors">Tentang</a>
+                <a href="#produk" class="nav-link text-gray-700 hover:text-green-600 transition-colors">Produk</a>
+                <a href="#testimoni" class="nav-link text-gray-700 hover:text-green-600 transition-colors">Testimoni</a>
+                <a href="#faq" class="nav-link text-gray-700 hover:text-green-600 transition-colors">FAQ</a>
+                <a href="#lokasi" class="nav-link text-gray-700 hover:text-green-600 transition-colors">Lokasi</a>
+                <a href="#kontak" class="nav-link text-gray-700 hover:text-green-600 transition-colors">Kontak</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="gradient-hero pattern-overlay min-h-screen flex items-center pt-20 pb-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right" data-aos-duration="1000">
+                    <div class="inline-block px-4 py-2 bg-white/80 backdrop-blur-sm rounded-full mb-6">
+                        <span class="text-sm text-gray-600">
+                            <i class="fas fa-map-marker-alt text-green-600"></i> UMKM Mandalahayu • Salopa, Tasikmalaya
+                        </span>
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                        MORING LINA —<br>
+                        <span class="text-green-600">Praktis, Sehat, dan Nikmat!</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        Nikmati kelezatan moringa berkualitas tinggi yang diproduksi dengan cinta dari Desa Mandalahayu. 
+                        Praktis untuk dikonsumsi, kaya nutrisi, dan pastinya nikmat untuk seluruh keluarga.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#produk" class="px-8 py-4 bg-green-600 text-white rounded-xl font-semibold hover:bg-green-700 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1 text-center">
+                            <i class="fas fa-shopping-cart mr-2"></i> Pesan via WhatsApp
+                        </a>
+                        <a href="#produk" class="px-8 py-4 bg-white text-green-600 rounded-xl font-semibold hover:bg-gray-50 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1 text-center border-2 border-green-600">
+                            <i class="fas fa-eye mr-2"></i> Lihat Produk
+                        </a>
+                    </div>
+                </div>
+                <div data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-green-400 to-green-600 rounded-3xl transform rotate-6 opacity-20"></div>
+                        <div class="relative bg-white rounded-3xl p-8 shadow-2xl">
+                            <img src="1.png" alt="MORING LINA" class="w-full h-auto rounded-2xl">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Tentang Produk -->
+    <section id="tentang" class="gradient-section py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Tentang Produk Kami</h2>
+                <div class="w-24 h-1 bg-green-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-3xl p-8 md:p-12 shadow-xl mb-12" data-aos="fade-up" data-aos-delay="100">
+                    <p class="text-lg text-gray-700 leading-relaxed mb-8 text-center">
+                        <strong>MORING</strong> adalah produk olahan moringa (kelor) yang diolah dengan teknologi modern 
+                        untuk menghasilkan camilan yang praktis, sehat, dan nikmat. Moringa dikenal sebagai "superfood" 
+                        yang kaya akan nutrisi penting seperti vitamin, mineral, dan antioksidan.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="flex items-start gap-4" data-aos="zoom-in" data-aos-delay="200">
+                            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-leaf text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 mb-2">100% Alami</h3>
+                                <p class="text-gray-600">Terbuat dari bahan alami pilihan tanpa pengawet berbahaya</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4" data-aos="zoom-in" data-aos-delay="300">
+                            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-heart text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 mb-2">Kaya Nutrisi</h3>
+                                <p class="text-gray-600">Mengandung vitamin, mineral, dan antioksidan yang baik untuk tubuh</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4" data-aos="zoom-in" data-aos-delay="400">
+                            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-box text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 mb-2">Praktis & Higienis</h3>
+                                <p class="text-gray-600">Kemasan modern dengan resealable zipper untuk menjaga kesegaran</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4" data-aos="zoom-in" data-aos-delay="500">
+                            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-star text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 mb-2">Rasa Nikmat</h3>
+                                <p class="text-gray-600">Diolah dengan resep khusus untuk menghasilkan cita rasa yang lezat</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Produk Unggulan -->
+    <section id="produk" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Produk Unggulan</h2>
+                <div class="w-24 h-1 bg-green-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="product-card bg-gradient-to-br from-green-50 to-white rounded-3xl p-8 md:p-12 shadow-xl overflow-hidden" data-aos="zoom-in">
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div class="relative">
+                            <div class="absolute inset-0 bg-gradient-to-br from-green-200 to-green-400 rounded-3xl transform -rotate-6 opacity-30"></div>
+                            <div class="relative bg-white rounded-3xl p-6 shadow-lg overflow-hidden">
+                                <img src="1.png" alt="MORING" class="product-image w-full h-auto">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="inline-block px-4 py-2 bg-green-100 text-green-700 rounded-full text-sm font-semibold mb-4">
+                                BESTSELLER
+                            </div>
+                            <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">MORING</h3>
+                            <div class="flex items-baseline gap-2 mb-6">
+                                <span class="text-4xl font-bold text-green-600">Rp 16.000</span>
+                                <span class="text-gray-500">/ pack</span>
+                            </div>
+                            <p class="text-gray-700 leading-relaxed mb-8">
+                                Camilan moringa original pedas yang renyah dan gurih. Dibuat dengan bahan pilihan 
+                                dan diolah secara higienis untuk memberikan pengalaman makan yang menyenangkan. 
+                                Kemasan praktis dengan resealable zipper untuk menjaga kesegaran.
+                            </p>
+                            
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <button onclick="openOrderModal()" class="px-8 py-4 bg-green-600 text-white rounded-xl font-semibold hover:bg-green-700 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center justify-center">
+                                    <i class="fas fa-shopping-cart mr-2"></i> Pesan Sekarang
+                                </button>
+                                <a href="https://wa.me/6281224638274?text=Halo%20MORING%20LINA,%20saya%20tertarik%20dengan%20produk%20MORING" 
+                                   target="_blank" 
+                                   class="px-8 py-4 bg-white text-green-600 rounded-xl font-semibold hover:bg-gray-50 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center justify-center border-2 border-green-600">
+                                    <i class="fab fa-whatsapp mr-2 text-xl"></i> Chat WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimoni -->
+    <section id="testimoni" class="gradient-section py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Apa Kata Pelanggan?</h2>
+                <div class="w-24 h-1 bg-green-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="max-w-5xl mx-auto">
+                <div class="swiper testimoni-swiper" data-aos="fade-up">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="bg-white rounded-3xl p-8 shadow-xl">
+                                <div class="flex items-center gap-1 mb-4 text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-gray-700 mb-6 leading-relaxed">
+                                    "Rasanya enak banget! Renyah dan gurih. Keluarga saya suka semua. 
+                                    Kemasannya juga praktis, bisa langsung disimpan di lemari."
+                                </p>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                        <span class="text-green-600 font-semibold">SD</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Siti Dewi</h4>
+                                        <p class="text-sm text-gray-500">Bandung</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <div class="bg-white rounded-3xl p-8 shadow-xl">
+                                <div class="flex items-center gap-1 mb-4 text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-gray-700 mb-6 leading-relaxed">
+                                    "Produknya fresh dan kualitasnya bagus. Harganya juga terjangkau. 
+                                    Sudah pesan beberapa kali dan selalu puas!"
+                                </p>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                        <span class="text-green-600 font-semibold">AR</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Ahmad Rizki</h4>
+                                        <p class="text-sm text-gray-500">Jakarta</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <div class="bg-white rounded-3xl p-8 shadow-xl">
+                                <div class="flex items-center gap-1 mb-4 text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-gray-700 mb-6 leading-relaxed">
+                                    "Cocok untuk camilan sehat. Anak-anak suka, saya juga suka. 
+                                    Pengiriman cepat dan packing rapi. Recommended!"
+                                </p>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                        <span class="text-green-600 font-semibold">MR</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Maya Ratna</h4>
+                                        <p class="text-sm text-gray-500">Tasikmalaya</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <div class="bg-white rounded-3xl p-8 shadow-xl">
+                                <div class="flex items-center gap-1 mb-4 text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-gray-700 mb-6 leading-relaxed">
+                                    "Rasa original pedasnya pas, tidak terlalu pedas. Teksturnya renyah 
+                                    dan tidak mudah basi. Worth it untuk harga segini!"
+                                </p>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                        <span class="text-green-600 font-semibold">BS</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Budi Santoso</h4>
+                                        <p class="text-sm text-gray-500">Garut</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <div class="bg-white rounded-3xl p-8 shadow-xl">
+                                <div class="flex items-center gap-1 mb-4 text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-gray-700 mb-6 leading-relaxed">
+                                    "Produk lokal yang berkualitas! Support UMKM lokal. 
+                                    Pelayanannya ramah dan responsif. Terima kasih MORING LINA!"
+                                </p>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                        <span class="text-green-600 font-semibold">LS</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Lina Sari</h4>
+                                        <p class="text-sm text-gray-500">Ciamis</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ -->
+    <section id="faq" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Pertanyaan Umum</h2>
+                <div class="w-24 h-1 bg-green-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="max-w-3xl mx-auto" x-data="{ openFaq: null }">
+                <div class="space-y-4">
+                    <div class="bg-white border-2 border-gray-100 rounded-2xl overflow-hidden shadow-lg" 
+                         x-data="{ open: false }">
+                        <button @click="open = !open" 
+                                class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-gray-50 transition-colors">
+                            <span class="font-semibold text-gray-900">Berapa lama waktu pengiriman?</span>
+                            <i class="fas fa-chevron-down transition-transform" :class="open ? 'rotate-180' : ''"></i>
+                        </button>
+                        <div x-show="open" 
+                             x-collapse
+                             class="px-6 pb-5 text-gray-600">
+                            Pengiriman biasanya memakan waktu 2-5 hari kerja tergantung lokasi pengiriman. 
+                            Untuk area Tasikmalaya dan sekitarnya, pengiriman bisa lebih cepat.
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white border-2 border-gray-100 rounded-2xl overflow-hidden shadow-lg" 
+                         x-data="{ open: false }">
+                        <button @click="open = !open" 
+                                class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-gray-50 transition-colors">
+                            <span class="font-semibold text-gray-900">Apakah ada minimal order?</span>
+                            <i class="fas fa-chevron-down transition-transform" :class="open ? 'rotate-180' : ''"></i>
+                        </button>
+                        <div x-show="open" 
+                             x-collapse
+                             class="px-6 pb-5 text-gray-600">
+                            Tidak ada minimal order. Anda bisa memesan mulai dari 1 pack. Namun untuk pengiriman 
+                            jarak jauh, kami sarankan minimal 3 pack agar lebih efisien.
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white border-2 border-gray-100 rounded-2xl overflow-hidden shadow-lg" 
+                         x-data="{ open: false }">
+                        <button @click="open = !open" 
+                                class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-gray-50 transition-colors">
+                            <span class="font-semibold text-gray-900">Bisa COD (Cash on Delivery)?</span>
+                            <i class="fas fa-chevron-down transition-transform" :class="open ? 'rotate-180' : ''"></i>
+                        </button>
+                        <div x-show="open" 
+                             x-collapse
+                             class="px-6 pb-5 text-gray-600">
+                            Ya, untuk area Tasikmalaya dan sekitarnya, kami menyediakan layanan COD. 
+                            Untuk area lain, silakan hubungi kami terlebih dahulu untuk konfirmasi.
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white border-2 border-gray-100 rounded-2xl overflow-hidden shadow-lg" 
+                         x-data="{ open: false }">
+                        <button @click="open = !open" 
+                                class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-gray-50 transition-colors">
+                            <span class="font-semibold text-gray-900">Bagaimana cara menyimpan produk?</span>
+                            <i class="fas fa-chevron-down transition-transform" :class="open ? 'rotate-180' : ''"></i>
+                        </button>
+                        <div x-show="open" 
+                             x-collapse
+                             class="px-6 pb-5 text-gray-600">
+                            Simpan di tempat yang sejuk dan kering, hindari sinar matahari langsung. 
+                            Setelah dibuka, tutup rapat kemasan dengan zipper yang tersedia. 
+                            Produk dapat bertahan hingga 6 bulan jika disimpan dengan benar.
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white border-2 border-gray-100 rounded-2xl overflow-hidden shadow-lg" 
+                         x-data="{ open: false }">
+                        <button @click="open = !open" 
+                                class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-gray-50 transition-colors">
+                            <span class="font-semibold text-gray-900">Metode pembayaran apa saja yang diterima?</span>
+                            <i class="fas fa-chevron-down transition-transform" :class="open ? 'rotate-180' : ''"></i>
+                        </button>
+                        <div x-show="open" 
+                             x-collapse
+                             class="px-6 pb-5 text-gray-600">
+                            Kami menerima pembayaran via transfer bank, e-wallet (OVO, DANA, GoPay), 
+                            dan COD untuk area tertentu. Informasi rekening akan diberikan setelah konfirmasi order.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Lokasi -->
+    <section id="lokasi" class="gradient-section py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Lokasi Kami</h2>
+                <div class="w-24 h-1 bg-green-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-3xl p-8 md:p-12 shadow-xl" data-aos="zoom-in">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <div class="flex items-start gap-4 mb-6">
+                                <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-green-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-2 text-lg">Alamat Lengkap</h3>
+                                    <p class="text-gray-700 leading-relaxed">
+                                        DUSUN Cilegi RT.01 RW.1,<br>
+                                        Desa Mandalahayu,<br>
+                                        Kec. Salopa,<br>
+                                        Kab. Tasikmalaya,<br>
+                                        Jawa Barat
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <a href="https://www.google.com/maps/search/?api=1&query=DUSUN+Cilegi+RT.01+RW.1,+Desa+Mandalahayu,+Kec.+Salopa,+Kab.+Tasikmalaya,+Jawa+Barat" 
+                               target="_blank"
+                               class="inline-flex items-center gap-2 px-6 py-3 bg-green-600 text-white rounded-xl font-semibold hover:bg-green-700 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                                <i class="fas fa-map-marked-alt"></i> Buka Google Maps
+                            </a>
+                        </div>
+                        
+                        <div class="bg-gray-100 rounded-2xl overflow-hidden h-64 flex items-center justify-center">
+                            <div class="text-center text-gray-500">
+                                <i class="fas fa-map text-4xl mb-4"></i>
+                                <p>Peta Lokasi</p>
+                                <p class="text-sm mt-2">Klik tombol untuk membuka di Google Maps</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Besar + Kontak -->
+    <section id="kontak" class="py-20 bg-gradient-to-br from-green-600 to-green-800 text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center" data-aos="zoom-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Siap Order Hari Ini?</h2>
+                <p class="text-xl mb-12 text-green-50">
+                    Hubungi kami sekarang dan dapatkan produk MORING LINA yang segar dan berkualitas!
+                </p>
+                
+                <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 md:p-12 mb-8">
+                    <div class="flex items-center justify-center gap-4 mb-8">
+                        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center">
+                            <i class="fab fa-whatsapp text-3xl"></i>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-green-100 text-sm mb-1">WhatsApp</p>
+                            <a href="https://wa.me/6281224638274" 
+                               target="_blank"
+                               class="text-2xl md:text-3xl font-bold hover:text-green-200 transition-colors">
+                                081224638274
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/5 rounded-2xl p-6 text-left">
+                        <h3 class="font-semibold mb-4 text-lg">Format Order:</h3>
+                        <div class="space-y-2 text-green-50">
+                            <p><strong>Nama:</strong> [Nama Lengkap]</p>
+                            <p><strong>Jumlah (pack):</strong> [Jumlah]</p>
+                            <p><strong>Alamat:</strong> [Alamat Lengkap]</p>
+                            <p><strong>Catatan:</strong> [Catatan Tambahan]</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="https://wa.me/6281224638274?text=Halo%20MORING%20LINA,%20saya%20mau%20pesan%20Moring%20Rp%2016.000/pack" 
+                   target="_blank"
+                   class="inline-flex items-center gap-3 px-10 py-5 bg-white text-green-600 rounded-xl font-bold text-lg hover:bg-green-50 transition-all shadow-2xl hover:shadow-3xl transform hover:-translate-y-1">
+                    <i class="fab fa-whatsapp text-2xl"></i> Pesan Sekarang via WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-green-600 to-green-800 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-leaf text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white">MORING LINA</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Produk moringa berkualitas dari Mandalahayu, Tasikmalaya. Praktis, sehat, dan nikmat untuk keluarga Anda.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Menu Cepat</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="hover:text-green-400 transition-colors">Beranda</a></li>
+                        <li><a href="#tentang" class="hover:text-green-400 transition-colors">Tentang</a></li>
+                        <li><a href="#produk" class="hover:text-green-400 transition-colors">Produk</a></li>
+                        <li><a href="#testimoni" class="hover:text-green-400 transition-colors">Testimoni</a></li>
+                        <li><a href="#faq" class="hover:text-green-400 transition-colors">FAQ</a></li>
+                        <li><a href="#lokasi" class="hover:text-green-400 transition-colors">Lokasi</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Kontak</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2">
+                            <i class="fab fa-whatsapp text-green-400"></i>
+                            <a href="https://wa.me/6281224638274" target="_blank" class="hover:text-green-400 transition-colors">
+                                081224638274
+                            </a>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-map-marker-alt text-green-400 mt-1"></i>
+                            <span class="text-sm">
+                                DUSUN Cilegi RT.01 RW.1,<br>
+                                Desa Mandalahayu, Kec. Salopa,<br>
+                                Kab. Tasikmalaya, Jawa Barat
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p>&copy; 2026 MORING LINA. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/6281224638274?text=Halo%20MORING%20LINA" 
+       target="_blank"
+       class="wa-float">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+    
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="flex items-center gap-3">
+            <i class="fab fa-whatsapp text-xl"></i>
+            <span>Link WhatsApp dibuat!</span>
+        </div>
+    </div>
+    
+    <!-- Modal Quick Order -->
+    <div id="orderModal" class="modal-overlay" onclick="closeOrderModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Quick Order</h3>
+                <button onclick="closeOrderModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            
+            <form id="orderForm" onsubmit="handleOrderSubmit(event)">
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Nama Lengkap</label>
+                        <input type="text" 
+                               id="orderName" 
+                               required
+                               class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-600 focus:outline-none transition-colors">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Jumlah (pack)</label>
+                        <div class="stepper">
+                            <button type="button" onclick="decreaseQty()" class="stepper-btn">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span id="orderQty" class="stepper-value">1</span>
+                            <button type="button" onclick="increaseQty()" class="stepper-btn">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-2">Total: <span id="orderTotal" class="font-semibold text-green-600">Rp 16.000</span></p>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Alamat Lengkap</label>
+                        <textarea id="orderAddress" 
+                                  required
+                                  rows="3"
+                                  class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-600 focus:outline-none transition-colors resize-none"></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Catatan (Opsional)</label>
+                        <textarea id="orderNote" 
+                                  rows="2"
+                                  class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-600 focus:outline-none transition-colors resize-none"></textarea>
+                    </div>
+                    
+                    <button type="submit" 
+                            class="w-full px-6 py-4 bg-green-600 text-white rounded-xl font-semibold hover:bg-green-700 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp text-xl"></i> Kirim ke WhatsApp
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Initialize Swiper
+        const swiper = new Swiper('.testimoni-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: 3,
+                }
+            }
+        });
+        
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('navbar-blur');
+            } else {
+                navbar.classList.remove('navbar-blur');
+            }
+            
+            lastScroll = currentScroll;
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+        
+        // Scrollspy
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        function updateActiveNav() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop && window.pageYOffset < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', updateActiveNav);
+        
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+        
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Order Modal
+        let orderQty = 1;
+        const pricePerPack = 16000;
+        
+        function openOrderModal() {
+            document.getElementById('orderModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeOrderModal(event) {
+            if (!event || event.target === event.currentTarget) {
+                document.getElementById('orderModal').classList.remove('show');
+                document.body.style.overflow = '';
+            }
+        }
+        
+        function increaseQty() {
+            orderQty++;
+            updateOrderQty();
+        }
+        
+        function decreaseQty() {
+            if (orderQty > 1) {
+                orderQty--;
+                updateOrderQty();
+            }
+        }
+        
+        function updateOrderQty() {
+            document.getElementById('orderQty').textContent = orderQty;
+            const total = orderQty * pricePerPack;
+            document.getElementById('orderTotal').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+        
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('orderName').value;
+            const address = document.getElementById('orderAddress').value;
+            const note = document.getElementById('orderNote').value || '-';
+            const total = orderQty * pricePerPack;
+            
+            const message = `Halo MORING LINA, saya mau pesan Moring Rp 16.000/pack.
+
+Nama: ${name}
+Jumlah (pack): ${orderQty}
+Alamat: ${address}
+Catatan: ${note}
+
+Total: Rp ${total.toLocaleString('id-ID')}`;
+            
+            const waUrl = `https://wa.me/6281224638274?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+            
+            // Show toast
+            showToast();
+            
+            // Close modal
+            closeOrderModal();
+            
+            // Reset form
+            document.getElementById('orderForm').reset();
+            orderQty = 1;
+            updateOrderQty();
+        }
+        
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Close modal on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('orderModal');
+                if (modal.classList.contains('show')) {
+                    closeOrderModal();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
